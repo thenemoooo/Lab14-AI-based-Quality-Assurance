@@ -1,0 +1,6 @@
+$ git diff --stat Starter..HEAD -- staff.csv units.csv DATA_DICTIONARY.md
+(хоосон = өөрчлөгдөөгүй)
+$ shasum staff.csv units.csv DATA_DICTIONARY.md
+9538b1ca36f82396520a2db6de2d112889892bf5  staff.csv
+b59f3a15c97701248ed7616a917126d0129b800b  units.csv
+0186029d5fdc09cc6cbb4f1617ab1792519365ac  DATA_DICTIONARY.md

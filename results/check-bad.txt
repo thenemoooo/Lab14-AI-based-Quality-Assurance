@@ -1,0 +1,13 @@
+Файл: users-bad.csv
+Мөрийн тоо: 11 (хүлээгдэж буй 20)
+  Мөрийн тоо: 11 — хүлээгдэж буй 20 (D2)
+  Мөр 3: age=200 — мужаас гадуур (D6)
+  Мөр 4: country хоосон (D3)
+  Мөр 5: name хоосон (D3)
+  Мөр 7: email='khulan.tseren.example.com' — формат буруу (D4)
+  Мөр 8: age=0 — мужаас гадуур (D6)
+  Мөр 9: email=delger.nyam@gmail.com — бодит домэйн 'gmail.com', PII эрсдэл (D7)
+  Мөр 10: age='abc' — бүхэл тоо биш (D6)
+  Мөр 3, 6: saraa.g@example.com давхардсан (D5)
+  Мөр 11, 12: enkhee.bold@example.com давхардсан (D5)
+Нийт асуудал: 10

@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/tp/Downloads/F.CSA313/Lab14/lab14-ai-qa/venv/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/tp/Downloads/F.CSA313/Lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 23 items
+
+tests_ai/test_validators.py::test_email_r1_single_at_is_valid PASSED     [  4%]
+tests_ai/test_validators.py::test_email_r1_no_at_is_invalid PASSED       [  8%]
+tests_ai/test_validators.py::test_email_r1_two_at_is_invalid PASSED      [ 13%]
+tests_ai/test_validators.py::test_email_r1_double_at_adjacent_is_invalid PASSED [ 17%]
+tests_ai/test_validators.py::test_email_r2_domain_without_dot_is_invalid PASSED [ 21%]
+tests_ai/test_validators.py::test_email_r2_dot_only_in_local_part_is_invalid PASSED [ 26%]
+tests_ai/test_validators.py::test_email_r2_minimal_domain_b_co_is_valid PASSED [ 30%]
+tests_ai/test_validators.py::test_email_r2_dot_right_after_at_is_valid_by_literal_spec PASSED [ 34%]
+tests_ai/test_validators.py::test_email_r3_empty_local_part_is_invalid PASSED [ 39%]
+tests_ai/test_validators.py::test_email_r3_one_char_local_part_is_valid PASSED [ 43%]
+tests_ai/test_validators.py::test_email_r4_test_com_is_rejected PASSED   [ 47%]
+tests_ai/test_validators.py::test_email_r4_test_com_uppercase_is_rejected PASSED [ 52%]
+tests_ai/test_validators.py::test_email_r4_domain_merely_containing_test_is_valid PASSED [ 56%]
+tests_ai/test_validators.py::test_email_empty_string_is_invalid PASSED   [ 60%]
+tests_ai/test_validators.py::test_pw_weak_when_shorter_than_8[] PASSED   [ 65%]
+tests_ai/test_validators.py::test_pw_weak_when_shorter_than_8[a1] PASSED [ 69%]
+tests_ai/test_validators.py::test_pw_weak_when_shorter_than_8[abcd123] PASSED [ 73%]
+tests_ai/test_validators.py::test_pw_boundary_7_chars_with_digit_and_letter_is_weak PASSED [ 78%]
+tests_ai/test_validators.py::test_pw_boundary_8_chars_with_digit_and_letter_is_strong PASSED [ 82%]
+tests_ai/test_validators.py::test_pw_8_letters_no_digit_is_medium PASSED [ 86%]
+tests_ai/test_validators.py::test_pw_8_digits_no_letter_is_medium PASSED [ 91%]
+tests_ai/test_validators.py::test_pw_8_symbols_no_digit_no_letter_is_medium PASSED [ 95%]
+tests_ai/test_validators.py::test_pw_long_with_digit_and_letter_is_strong PASSED [100%]
+
+============================== 23 passed in 0.02s ==============================

@@ -40,9 +40,11 @@ def test_email_r2_minimal_domain_b_co_is_valid():
     assert is_valid_email("a@b.co") is True
 
 
-def test_email_r2_dot_right_after_at_is_invalid():
-    # домэйн ".com" — цэгийн өмнө нэр алга (жишээ: b.co)
-    assert is_valid_email("a@.com") is False
+def test_email_r2_dot_right_after_at_is_valid_by_literal_spec():
+    # СПЕЦ ТОДОРХОЙГҮЙ (README, Ажил 2): спец 2 нь зөвхөн "'@'-ийн дараа дор хаяж нэг '.'"
+    # гэнэ. ".com"-д '.' бий → үгчилсэн уншлагаар True. AI "цэгийн өмнө нэр байх ёстой"
+    # гэж толинд байхгүй дүрэм нэмж False гэж бичсэнийг засав (тестийг устгаагүй).
+    assert is_valid_email("a@.com") is True
 
 
 # Спец 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой.

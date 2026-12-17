@@ -1,0 +1,84 @@
+### 1) Starter (засаагүй) validators.py дээр: git show 9ac809e:validators.py
+$ pytest tests_ai_code_only/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/tp/Downloads/F.CSA313/Lab14/lab14-ai-qa/venv/bin/python3.12
+rootdir: /private/tmp/claude-501/s/641363547823/scratchpad/codeonly
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_is_false PASSED [  8%]
+tests_ai_code_only/test_validators_code_only.py::test_email_ending_with_test_com_is_false PASSED [ 16%]
+tests_ai_code_only/test_validators_code_only.py::test_normal_email_is_true PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_dot_in_domain_is_true PASSED [ 33%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_empty_local_part_is_true PASSED [ 41%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_two_at_is_true PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_test_com_check_is_case_sensitive PASSED [ 58%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[-weak] PASSED [ 66%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abc1234-weak] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abcd1234-strong] PASSED [ 83%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abcdefgh-medium] PASSED [ 91%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[12345678-medium] PASSED [100%]
+
+============================== 12 passed in 0.01s ==============================
+
+### 2) Зассан validators.py (Ажил 2b) дээр
+$ pytest tests_ai_code_only/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/tp/Downloads/F.CSA313/Lab14/lab14-ai-qa/venv/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/tp/Downloads/F.CSA313/Lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_is_false PASSED [  8%]
+tests_ai_code_only/test_validators_code_only.py::test_email_ending_with_test_com_is_false PASSED [ 16%]
+tests_ai_code_only/test_validators_code_only.py::test_normal_email_is_true PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_without_dot_in_domain_is_true FAILED [ 33%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_empty_local_part_is_true FAILED [ 41%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_two_at_is_true FAILED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_test_com_check_is_case_sensitive FAILED [ 58%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[-weak] PASSED [ 66%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abc1234-weak] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abcd1234-strong] PASSED [ 83%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[abcdefgh-medium] PASSED [ 91%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_branches[12345678-medium] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_email_without_dot_in_domain_is_true ___________________
+
+    def test_email_without_dot_in_domain_is_true():
+>       assert is_valid_email("a@b") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('a@b')
+
+tests_ai_code_only/test_validators_code_only.py:24: AssertionError
+___________________ test_email_with_empty_local_part_is_true ___________________
+
+    def test_email_with_empty_local_part_is_true():
+>       assert is_valid_email("@x.com") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('@x.com')
+
+tests_ai_code_only/test_validators_code_only.py:28: AssertionError
+________________________ test_email_with_two_at_is_true ________________________
+
+    def test_email_with_two_at_is_true():
+>       assert is_valid_email("a@b@c.com") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('a@b@c.com')
+
+tests_ai_code_only/test_validators_code_only.py:32: AssertionError
+____________________ test_test_com_check_is_case_sensitive _____________________
+
+    def test_test_com_check_is_case_sensitive():
+>       assert is_valid_email("A@TEST.COM") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('A@TEST.COM')
+
+tests_ai_code_only/test_validators_code_only.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_without_dot_in_domain_is_true
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_with_empty_local_part_is_true
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_with_two_at_is_true
+FAILED tests_ai_code_only/test_validators_code_only.py::test_test_com_check_is_case_sensitive
+========================= 4 failed, 8 passed in 0.02s ==========================

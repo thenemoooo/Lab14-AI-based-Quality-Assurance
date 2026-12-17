@@ -7,7 +7,8 @@
 """
 import pytest
 
-from check_staff import check_uniqueness
+from check_staff import (check_uniqueness, check_completeness, check_validity, check_consistency,
+                         check_accuracy, check_timeliness, k_anonymity, is_placeholder)
 
 
 def row(**kw):
@@ -36,12 +37,9 @@ def test_u1_clean_rows_have_no_duplicates():
     rows = rows_of(row(), row(staff_id="S10002", firstname="Сүх", email="sukh.b@example.edu"))
     assert check_uniqueness(rows) == []
 
-# TODO: U2 болон бусад 5 хэмжүүрийн тестүүд
 
 
 # ------------------------------------------------------------------ Uniqueness (U2)
-from check_staff import (check_completeness, check_validity, check_consistency,
-                         check_accuracy, check_timeliness, k_anonymity, is_placeholder)
 
 UNITS = {"U01": "Компьютерийн ухааны тэнхим", "U02": "Программ хангамжийн тэнхим"}
 
